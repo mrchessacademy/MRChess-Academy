@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MRChess Academy | Bilingual Chess Coaching (English &amp; हिंदी)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #0f1d36;
+      --navy-light: #1a2d52;
+      --gold: #c9a227;
+      --gold-light: #e6c65c;
+      --ivory: #faf7f0;
+      --white: #ffffff;
+      --text: #1f2937;
+      --muted: #5a6578;
+      --border: #e5dfd1;
+      --success: #1b6e44;
+      --danger: #a62c2b;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', 'Noto Sans Devanagari', sans-serif;
+      background-color: var(--ivory);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    h1, h2, h3, .brand-name {
+      font-family: 'Cinzel', 'Noto Sans Devanagari', serif;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    header {
+      background: rgba(15, 29, 54, 0.97);
+      color: var(--white);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      border-bottom: 2px solid rgba(201, 162, 39, 0.35);
+    }
+
+    .nav-container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0.85rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+    }
+
+    .brand-name {
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--gold-light);
+    }
+
+    .brand-tag {
+      display: block;
+      font-size: 0.7rem;
+      color: #cbd5e1;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-family: 'Inter', sans-serif;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 1.35rem;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: #e2e8f0;
+      transition: color 0.2s;
+    }
+
+    nav a:hover { color: var(--gold-light); }
+
+    .lang-toggle {
+      display: inline-flex;
+      background: var(--navy-light);
+      border: 1px solid rgba(201, 162, 39, 0.5);
+      border-radius: 999px;
+      overflow: hidden;
+      padding: 2px;
+    }
+
+    .lang-btn {
+      background: transparent;
+      border: none;
+      color: #cbd5e1;
+      padding: 0.3rem 0.75rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      border-radius: 999px;
+      transition: all 0.2s;
+      font-family: 'Inter', 'Noto Sans Devanagari', sans-serif;
+    }
+
+    .lang-btn.active {
+      background: var(--gold);
+      color: var(--navy);
+    }
+
+    .hero {
+      background: linear-gradient(135deg, var(--navy) 0%, #172b4d 60%, #223861 100%);
+      color: var(--white);
+      padding: 4.5rem 1.5rem 5rem;
+      border-bottom: 4px solid var(--gold);
+    }
+
+    .hero-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .pill {
+      display: inline-block;
+      background: rgba(201, 162, 39, 0.16);
+      color: var(--gold-light);
+      border: 1px solid rgba(201, 162, 39, 0.45);
+      padding: 0.3rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 1.2rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4vw, 3.05rem);
+      line-height: 1.2;
+      margin-bottom: 1.1rem;
+      color: var(--white);
+    }
+
+    .hero h1 span { color: var(--gold-light); }
+
+    .hero p {
+      font-size: 1.05rem;
+      color: #dbe4f0;
+      max-width: 580px;
+      margin-bottom: 2rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.85rem 1.65rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.15s, background 0.2s;
+      font-family: 'Inter', 'Noto Sans Devanagari', sans-serif;
+    }
+
+    .btn:hover { transform: translateY(-2px); }
+    .btn-gold { background: var(--gold); color: var(--navy); }
+    .btn-gold:hover { background: var(--gold-light); }
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      border: 1.5px solid rgba(255, 255, 255, 0.45);
+    }
+    .btn-outline:hover { border-color: var(--gold-light); color: var(--gold-light); }
+
+    .hero-card {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(201, 162, 39, 0.35);
+      border-radius: 16px;
+      padding: 1.75rem;
+      text-align: center;
+      backdrop-filter: blur(6px);
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-top: 1.2rem;
+    }
+
+    .stat-box {
+      background: rgba(15, 29, 54, 0.6);
+      border-radius: 10px;
+      padding: 0.9rem 0.6rem;
+    }
+
+    .stat-box strong { display: block; font-size: 1.4rem; color: var(--gold-light); }
+    .stat-box span { font-size: 0.8rem; color: #cbd5e1; }
+
+    section { padding: 4.5rem 1.5rem; }
+    .container { max-width: 1180px; margin: 0 auto; }
+
+    .section-header {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 3rem;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.65rem, 3vw, 2.25rem);
+      color: var(--navy);
+      margin-bottom: 0.6rem;
+    }
+
+    .section-header p { color: var(--muted); font-size: 1rem; }
+    .section-alt {
+      background: var(--white);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.35rem;
+    }
+
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--gold);
+      border-radius: 12px;
+      padding: 1.5rem;
+      box-shadow: 0 4px 14px rgba(15, 29, 54, 0.04);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .card:hover { transform: translateY(-4px); box-shadow: 0 10px 24px rgba(15, 29, 54, 0.08); }
+    .module-num {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 0.45rem;
+    }
+    .card h3 { font-size: 1.12rem; color: var(--navy); margin-bottom: 0.5rem; }
+    .card p { font-size: 0.92rem; color: var(--muted); }
+
+    .puzzle-wrapper {
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 2.5rem;
+      align-items: center;
+      max-width: 920px;
+      margin: 0 auto;
+      background: var(--ivory);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2rem;
+    }
+
+    .board {
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border: 3px solid var(--navy);
+      border-radius: 6px;
+      overflow: hidden;
+      user-select: none;
+    }
+
+    .square {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: clamp(1.35rem, 3vw, 2rem);
+      cursor: pointer;
+    }
+
+    .light { background: #f0d9b5; }
+    .dark { background: #b58863; }
+    .square.selected { outline: 3px solid var(--gold-light); outline-offset: -3px; background: #e6c65c !important; }
+    .square.highlight { box-shadow: inset 0 0 0 3px var(--success); }
+
+    .puzzle-info h3 { font-size: 1.4rem; color: var(--navy); margin-bottom: 0.65rem; }
+    .puzzle-status {
+      margin: 1rem 0;
+      padding: 0.85rem 1rem;
+      border-radius: 8px;
+      font-size: 0.93rem;
+      font-weight: 500;
+      background: var(--white);
+      border: 1px solid var(--border);
+    }
+    .puzzle-status.ok { background: #e8f5ee; color: var(--success); border-color: #a3d9b8; }
+    .puzzle-status.err { background: #fdecec; color: var(--danger); border-color: #f3b5b4; }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .program-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .program-card.featured {
+      border: 2px solid var(--gold);
+      background: #fffdf7;
+      box-shadow: 0 10px 28px rgba(15, 29, 54, 0.08);
+    }
+
+    .program-card h3 { font-size: 1.3rem; color: var(--navy); margin-bottom: 0.35rem; }
+    .batch-meta { font-size: 0.84rem; color: var(--muted); font-weight: 600; }
+    .program-card ul { list-style: none; margin: 1.1rem 0 1.5rem; }
+    .program-card li { padding: 0.35rem 0; font-size: 0.93rem; color: var(--text); }
+    .program-card li::before { content: "♟ "; color: var(--gold); }
+
+    .coach-box {
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 2rem;
+      align-items: center;
+      background: var(--navy);
+      color: var(--white);
+      border-radius: 16px;
+      padding: 2.5rem;
+      border-left: 6px solid var(--gold);
+    }
+
+    .coach-badge {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(201, 162, 39, 0.45);
+      border-radius: 12px;
+      padding: 1.75rem;
+      text-align: center;
+    }
+
+    .coach-badge h3 { color: var(--gold-light); font-size: 1.4rem; margin-top: 0.75rem; }
+    .coach-box p { color: #dbe4f0; margin-top: 0.85rem; font-size: 0.98rem; }
+
+    .booking-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 2.5rem;
+      align-items: start;
+    }
+
+    .contact-card, .form-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 2rem;
+    }
+
+    .form-group { margin-bottom: 1.1rem; }
+    label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 0.35rem;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 0.75rem 0.9rem;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-family: 'Inter', 'Noto Sans Devanagari', sans-serif;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(201, 162, 39, 0.18);
+    }
+
+    .form-success {
+      display: none;
+      margin-top: 1rem;
+      padding: 1rem;
+      background: #e8f5ee;
+      color: var(--success);
+      border: 1px solid #a3d9b8;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 500;
+    }
+
+    footer {
+      background: var(--navy);
+      color: #cbd5e1;
+      padding: 2.5rem 1.5rem;
+      border-top: 3px solid var(--gold);
+      text-align: center;
+    }
+
+    .footer-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      margin-bottom: 0.75rem;
+    }
+
+    footer a { color: var(--gold-light); }
+
+    @media (max-width: 860px) {
+      .hero-inner, .puzzle-wrapper, .coach-box, .booking-grid { grid-template-columns: 1fr; }
+      .puzzle-wrapper { padding: 1.35rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <a href="#" class="brand">
+        <svg width="42" height="46" viewBox="0 0 64 70" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="MRChess Academy Logo">
+          <defs>
+            <linearGradient id="goldGrad" x1="0" y1="0" x2="64" y2="70" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#f3d879"/>
+              <stop offset="50%" stop-color="#c9a227"/>
+              <stop offset="100%" stop-color="#9e7814"/>
+            </linearGradient>
+          </defs>
+          <path d="M32 3L58 13V34C58 50 46 61 32 67C18 61 6 50 6 34V13L32 3Z" fill="#0f1d36" stroke="url(#goldGrad)" stroke-width="3.5"/>
+          <path d="M22 18L26 23L32 16L38 23L42 18L40 27H24L22 18Z" fill="url(#goldGrad)"/>
+          <path d="M22 50H42V54H22V50ZM24 46L26 39C24 38 22 36 22 33C22 29 26 27 31 27C35 27 39 29 40 33C41 36 39 40 36 42L40 46H24Z" fill="url(#goldGrad)"/>
+          <circle cx="29" cy="32" r="1.6" fill="#0f1d36"/>
+        </svg>
+        <div>
+          <span class="brand-name">MRChess Academy</span>
+          <span class="brand-tag" data-en="Strategy • Discipline • Mastery" data-hi="रणनीति • अनुशासन • दक्षता">Strategy • Discipline • Mastery</span>
+        </div>
+      </a>
+
+      <nav>
+        <a href="#curriculum" data-en="Curriculum" data-hi="पाठ्यक्रम">Curriculum</a>
+        <a href="#puzzle" data-en="Puzzle" data-hi="पज़ल">Puzzle</a>
+        <a href="#programs" data-en="Programs" data-hi="बैच और कोर्स">Programs</a>
+        <a href="#coach" data-en="Coach" data-hi="कोच">Coach</a>
+        <a href="#book" data-en="Book Demo" data-hi="डेमो बुक करें">Book Demo</a>
+        <div class="lang-toggle" role="group" aria-label="Language switcher">
+          <button class="lang-btn active" id="btn-en" onclick="setLang('en')">English</button>
+          <button class="lang-btn" id="btn-hi" onclick="setLang('hi')">हिंदी</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <div>
+        <span class="pill" data-en="Bilingual Coaching • English & हिंदी" data-hi="द्विभाषी कोचिंग • अंग्रेज़ी और हिंदी">Bilingual Coaching • English &amp; हिंदी</span>
+        <h1 data-en="Think Deeper. Play Smarter. Master <span>Chess</span>." data-hi="गहरा सोचें। बेहतर खेलें। <span>शतरंज</span> में महारत पाएँ।">Think Deeper. Play Smarter. Master <span>Chess</span>.</h1>
+        <p data-en="Structured chess coaching for beginners and intermediate learners. Learn openings, tactics, endgames, and tournament mindset with clear step-by-step guidance in English and Hindi." data-hi="शुरुआती और इंटरमीडिएट खिलाड़ियों के लिए व्यवस्थित शतरंज प्रशिक्षण। अंग्रेज़ी और हिंदी में ओपनिंग, टैक्टिक्स, एंडगेम और टूर्नामेंट माइंडसेट सीखें।">
+          Structured chess coaching for beginners and intermediate learners. Learn openings, tactics, endgames, and tournament mindset with clear step-by-step guidance in English and Hindi.
+        </p>
+        <div class="hero-actions">
+          <a href="#book" class="btn btn-gold" data-en="Book a Free Demo Class" data-hi="फ्री डेमो क्लास बुक करें">Book a Free Demo Class</a>
+          <a href="#curriculum" class="btn btn-outline" data-en="Explore 8-Module Syllabus" data-hi="8-मॉड्यूल पाठ्यक्रम देखें">Explore 8-Module Syllabus</a>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <div style="font-size: 3.4rem; line-height: 1; color: var(--gold-light);">♚</div>
+        <h3 style="margin-top: 0.6rem; color: var(--white);" data-en="Why MRChess Academy?" data-hi="MRChess Academy क्यों?">Why MRChess Academy?</h3>
+        <div class="hero-stats">
+          <div class="stat-box">
+            <strong>8</strong>
+            <span data-en="Core Modules" data-hi="मुख्य मॉड्यूल">Core Modules</span>
+          </div>
+          <div class="stat-box">
+            <strong>2</strong>
+            <span data-en="Languages (EN/HI)" data-hi="भाषाएँ (EN/HI)">Languages (EN/HI)</span>
+          </div>
+          <div class="stat-box">
+            <strong>1-on-1</strong>
+            <span data-en="& Group Batches" data-hi="और ग्रुप बैच">&amp; Group Batches</span>
+          </div>
+          <div class="stat-box">
+            <strong>IST</strong>
+            <span data-en="Flexible Slots" data-hi="लचीला समय">Flexible Slots</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="curriculum">
+    <div class="container">
+      <div class="section-header">
+        <h2 data-en="8-Module Structured Curriculum" data-hi="8-मॉड्यूल व्यवस्थित पाठ्यक्रम">8-Module Structured Curriculum</h2>
+        <p data-en="From square names to opening principles — designed to build strong fundamentals step by step." data-hi="खानों के नाम से लेकर शुरुआती सिद्धांतों तक — मज़बूत नींव बनाने के लिए तैयार पाठ्यक्रम।">
+          From square names to opening principles — designed to build strong fundamentals step by step.
+        </p>
+      </div>
+
+      <div class="grid-4">
+        <div class="card">
+          <span class="module-num" data-en="Module 01" data-hi="मॉड्यूल 01">Module 01</span>
+          <h3 data-en="Nature of the Game & Square Names" data-hi="खेल की प्रकृति और खानों के नाम">Nature of the Game &amp; Square Names</h3>
+          <p data-en="Files, ranks, diagonals, board orientation, and chess notation fundamentals." data-hi="फाइल, रैंक, डायगोनल, बोर्ड सेटअप और शतरंज नोटेशन की बुनियाद।">Files, ranks, diagonals, board orientation, and chess notation fundamentals.</p>
+        </div>
+        <div class="card">
+          <span class="module-num" data-en="Module 02" data-hi="मॉड्यूल 02">Module 02</span>
+          <h3 data-en="Movement of All Chessmen" data-hi="सभी मोहरों की चाल">Movement of All Chessmen</h3>
+          <p data-en="Mastering how Pawns, Knights, Bishops, Rooks, Queen, and King move and capture." data-hi="प्यादा, घोड़ा, ऊँट, हाथी, वज़ीर और राजा की चाल व कैप्चर।">Mastering how Pawns, Knights, Bishops, Rooks, Queen, and King move and capture.</p>
+        </div>
+        <div class="card">
+          <span class="module-num" data-en="Module 03" data-hi="मॉड्यूल 03">Module 03</span>
+          <h3 data-en="Special Moves" data-hi="विशेष चालें">Special Moves</h3>
+          <p data-en="Castling (Kingside & Queenside), En Passant, and Pawn Promotion rules." data-hi="कैसलिंग, एन पासांट (En Passant) और प्यादा प्रमोशन के नियम।">Castling (Kingside &amp; Queenside), En Passant, and Pawn Promotion rules.</p>
+        </div>
+        <div class="card">
+          <span class="module-num" data-en="Module 04" data-hi="मॉड्यूल 04">Module 04</span>
+          <h3 data-en="Giving Check & Escaping Check" data-hi="चेक देना और चेक से बचना">Giving Check &amp; Escaping Check</h3>
+          <p data-en="Recognizing threats and defending cleanly via capturing, blocking, or moving the King." data-hi="खतरे पहचानना और कैप्चर, ब्लॉक या राजा की चाल से बचाव।">Recognizing threats and defending cleanly via capturing, blocking, or moving the King.</p>
+        </div>
+        <div class="card">
+          <span class="module-num" data-en="Module 05" data-hi="मॉड्यूल 05">Module 05</span>
+          <h3 data-en="Checkmate Patterns" data-hi="चेकमेट पैटर्न">Checkmate Patterns</h3>
+          <p data-en="Back-rank mate, Scholar's mate defense, Queen & Rook mating techniques." data-hi="बैक-रैंक मेट, स्कॉलर्स मेट से बचाव और वज़ीर-हाथी से चेकमेट।">Back-rank mate, Scholar's mate defense, Queen &amp; Rook mating techniques.</p>
+        </div>
+        <div class="card">
+          <span class="module-num" data-en="Module 06" data-hi="मॉड्यूल 06">Module 06</span>
+          <h3 data-en="Double Attack & Forks" data-hi="डबल अटैक और फ़ोर्क">Double Attack &amp; Forks</h3>
+          <p data-en="Winning material by attacking two high-value targets at the exact same time." data-hi="एक ही चाल में दो मोहरों पर हमला करके बढ़त बनाना।">Winning material by attacking two high-value targets at the exact same time.</p>
+        </div>
+        <div class="card">
+          <span class="module-num" data-en="Module 07" data-hi="मॉड्यूल 07">Module 07</span>
+          <h3 data-en="Discovered Attack & Check" data-hi="डिस्कवर्ड अटैक और चेक">Discovered Attack &amp; Check</h3>
+          <p data-en="Unleashing hidden lines and creating devastating double-check tactical combinations." data-hi="छिपे हुए हमलों और डबल-चेक की खतरनाक टैक्टिक्स का प्रयोग।">Unleashing hidden lines and creating devastating double-check tactical combinations.</p>
+        </div>
+        <div class="card">
+          <span class="module-num" data-en="Module 08" data-hi="मॉड्यूल 08">Module 08</span>
+          <h3 data-en="Basic Opening Principles" data-hi="शुरुआती सिद्धांत (Opening)">Basic Opening Principles</h3>
+          <p data-en="Control the center, develop pieces early, ensure King safety, and avoid early blunders." data-hi="केंद्र पर नियंत्रण, मोहरों का विकास, राजा की सुरक्षा और शुरुआती गलतियों से बचाव।">Control the center, develop pieces early, ensure King safety, and avoid early blunders.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="puzzle" class="section-alt">
+    <div class="container">
+      <div class="section-header">
+        <h2 data-en="Try a Quick Puzzle: Mate in 1" data-hi="एक छोटा पज़ल हल करें: 1 चाल में चेकमेट">Try a Quick Puzzle: Mate in 1</h2>
+        <p data-en="White to move! Click the White Queen, then click the winning square to checkmate Black." data-hi="सफ़ेद (White) की चाल! सफ़ेद वज़ीर (Queen) पर क्लिक करें और फिर चेकमेट वाले खाने पर क्लिक करें।">
+          White to move! Click the White Queen, then click the winning square to checkmate Black.
+        </p>
+      </div>
+
+      <div class="puzzle-wrapper">
+        <div class="board" id="chessboard" aria-label="Interactive Mate in 1 Chessboard"></div>
+        <div class="puzzle-info">
+          <h3 data-en="Back-Rank Checkmate" data-hi="बैक-रैंक चेकमेट">Back-Rank Checkmate</h3>
+          <p data-en="Black's King is trapped behind its own pawns on the 8th rank. Can you find the winning move for White?" data-hi="काला राजा 8वीं रैंक पर अपने ही प्यादों के पीछे फँसा हुआ है। क्या आप सफ़ेद की जीत वाली चाल ढूँढ सकते हैं?">
+            Black's King is trapped behind its own pawns on the 8th rank. Can you find the winning move for White?
+          </p>
+          <div class="puzzle-status" id="puzzleStatus" data-en="Select the White Queen (♕) to begin." data-hi="शुरू करने के लिए सफ़ेद वज़ीर (♕) चुनें।">
+            Select the White Queen (♕) to begin.
+          </div>
+          <button class="btn btn-gold" onclick="resetPuzzle()" data-en="Reset Puzzle" data-hi="पज़ल रीसेट करें">Reset Puzzle</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="programs">
+    <div class="container">
+      <div class="section-header">
+        <h2 data-en="Coaching Programs" data-hi="कोचिंग प्रोग्राम">Coaching Programs</h2>
+        <p data-en="Flexible online learning options (IST) tailored to age groups and goals." data-hi="उम्र और लक्ष्य के अनुसार लचीले ऑनलाइन विकल्प (IST)।">
+          Flexible online learning options (IST) tailored to age groups and goals.
+        </p>
+      </div>
+
+      <div class="grid-3">
+        <div class="program-card">
+          <div>
+            <h3 data-en="Foundation Group Batch" data-hi="फाउंडेशन ग्रुप बैच">Foundation Group Batch</h3>
+            <span class="batch-meta" data-en="Ages 7+ • 60 min • Weekend/Evening IST" data-hi="उम्र 7+ • 60 मिनट • शाम/वीकेंड IST">Ages 7+ • 60 min • Weekend/Evening IST</span>
+            <ul>
+              <li data-en="Small batch size for personal attention" data-hi="व्यक्तिगत ध्यान के लिए छोटा बैच">Small batch size for personal attention</li>
+              <li data-en="Covers all 8 core beginner modules" data-hi="सभी 8 मुख्य मॉड्यूल का पूरा अभ्यास">Covers all 8 core beginner modules</li>
+              <li data-en="Weekly practice puzzles & mini-tournaments" data-hi="साप्ताहिक पज़ल और मिनी-टूर्नामेंट">Weekly practice puzzles &amp; mini-tournaments</li>
+            </ul>
+          </div>
+          <a href="#book" class="btn btn-gold" style="text-align:center;" data-en="Enquire Now" data-hi="अभी जानकारी लें">Enquire Now</a>
+        </div>
+
+        <div class="program-card featured">
+          <div>
+            <h3 data-en="1-on-1 Personal Mentorship" data-hi="1-ऑन-1 पर्सनल मेंटरशिप">1-on-1 Personal Mentorship</h3>
+            <span class="batch-meta" data-en="All Ages • 45–60 min • Custom IST Slots" data-hi="सभी उम्र • 45–60 मिनट • मनचाहा IST समय">All Ages • 45–60 min • Custom IST Slots</span>
+            <ul>
+              <li data-en="Customized training plan & flexible timings" data-hi="आपकी ज़रूरत के अनुसार ट्रेनिंग प्लान">Customized training plan &amp; flexible timings</li>
+              <li data-en="Deep PGN game review & blunder analysis" data-hi="गेम रिव्यू और गलतियों का विश्लेषण">Deep PGN game review &amp; blunder analysis</li>
+              <li data-en="Opening repertoire & endgame mastery" data-hi="ओपनिंग तैयारी और एंडगेम अभ्यास">Opening repertoire &amp; endgame mastery</li>
+            </ul>
+          </div>
+          <a href="#book" class="btn btn-gold" style="text-align:center;" data-en="Book Free Demo" data-hi="फ्री डेमो बुक करें">Book Free Demo</a>
+        </div>
+
+        <div class="program-card">
+          <div>
+            <h3 data-en="School & Workshop Sessions" data-hi="स्कूल और वर्कशॉप सेशन">School &amp; Workshop Sessions</h3>
+            <span class="batch-meta" data-en="Schools & Clubs • 60–90 min • On-Request" data-hi="स्कूल व क्लब • 60–90 मिनट • अनुरोध पर">Schools &amp; Clubs • 60–90 min • On-Request</span>
+            <ul>
+              <li data-en="Interactive bilingual chess demos" data-hi="रोचक हिंदी व अंग्रेज़ी डेमो सेशन">Interactive bilingual chess demos</li>
+              <li data-en="Ideal for schools, clubs & communities" data-hi="स्कूलों, क्लबों और कम्युनिटी के लिए उपयुक्त">Ideal for schools, clubs &amp; communities</li>
+              <li data-en="Structured handouts & tactic challenges" data-hi="स्टडी नोट्स और टैक्टिक्स चैलेंज">Structured handouts &amp; tactic challenges</li>
+            </ul>
+          </div>
+          <a href="#book" class="btn btn-gold" style="text-align:center;" data-en="Request Workshop" data-hi="वर्कशॉप के लिए संपर्क करें">Request Workshop</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="coach" class="section-alt">
+    <div class="container">
+      <div class="coach-box">
+        <div class="coach-badge">
+          <div style="font-size: 3rem; color: var(--gold-light);">♘</div>
+          <h3>Mangleshwar Singh</h3>
+          <span style="color:#cbd5e1; font-size:0.9rem;" data-en="Founder & Chess Mentor" data-hi="संस्थापक एवं शतरंज मेंटर">Founder &amp; Chess Mentor</span>
+        </div>
+        <div>
+          <h2 style="color: var(--gold-light); margin-bottom: 0.5rem;" data-en="Learn With Patience, Clarity & Strategy" data-hi="धैर्य, स्पष्टता और रणनीति के साथ सीखें">Learn With Patience, Clarity &amp; Strategy</h2>
+          <p data-en="With strong experience in student counselling, structured curriculum design, and bilingual education (English & Hindi), I help learners build real board vision — not just memorize moves." data-hi="छात्र मार्गदर्शन, व्यवस्थित पाठ्यक्रम निर्माण और द्विभाषी शिक्षण (अंग्रेज़ी व हिंदी) के अनुभव के साथ, मैं छात्रों को चालें रटने के बजाय सही बोर्ड विज़न विकसित करने में मदद करता हूँ।">
+            With strong experience in student counselling, structured curriculum design, and bilingual education (English &amp; Hindi), I help learners build real board vision — not just memorize moves.
+          </p>
+          <p data-en="Every session focuses on logical thinking, spotting tactical patterns, learning from mistakes, and enjoying the royal game." data-hi="हर क्लास का उद्देश्य तार्किक सोच बढ़ाना, टैक्टिकल पैटर्न पहचानना, गलतियों से सीखना और शतरंज का आनंद लेना है।">
+            Every session focuses on logical thinking, spotting tactical patterns, learning from mistakes, and enjoying the royal game.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="book">
+    <div class="container">
+      <div class="section-header">
+        <h2 data-en="Book Your Free Demo Class" data-hi="अपनी फ्री डेमो क्लास बुक करें">Book Your Free Demo Class</h2>
+        <p data-en="Fill the form to open an instant email draft to mrchessacademy@gmail.com." data-hi="फ़ॉर्म भरें — mrchessacademy@gmail.com पर सीधा ईमेल ड्राफ्ट खुल जाएगा।">
+          Fill the form to open an instant email draft to mrchessacademy@gmail.com.
+        </p>
+      </div>
+
+      <div class="booking-grid">
+        <div class="contact-card">
+          <h3 style="color: var(--navy); margin-bottom: 0.75rem;" data-en="Direct Contact" data-hi="सीधा संपर्क">Direct Contact</h3>
+          <p style="color: var(--muted); margin-bottom: 1.25rem;" data-en="Questions about timings, fees, or demo classes? Email us anytime." data-hi="समय, फ़ीस या डेमो क्लास से जुड़ा कोई सवाल हो? कभी भी ईमेल करें।">
+            Questions about timings, fees, or demo classes? Email us anytime.
+          </p>
+          <div style="background: var(--ivory); padding: 1rem; border-radius: 10px; border: 1px solid var(--border);">
+            <strong style="display:block; color: var(--navy); font-size:0.85rem;" data-en="Official Email" data-hi="आधिकारिक ईमेल">Official Email</strong>
+            <a href="mailto:mrchessacademy@gmail.com" style="color: var(--gold); font-weight: 700; font-size: 1.05rem;">mrchessacademy@gmail.com</a>
+          </div>
+        </div>
+
+        <div class="form-card">
+          <form id="demoForm" onsubmit="handleBooking(event)">
+            <div class="form-group">
+              <label for="name" data-en="Student / Parent Name" data-hi="छात्र / अभिभावक का नाम">Student / Parent Name</label>
+              <input type="text" id="name" required placeholder="e.g., Rahul Sharma" />
+            </div>
+            <div class="form-group">
+              <label for="email" data-en="Email Address" data-hi="ईमेल पता">Email Address</label>
+              <input type="email" id="email" required placeholder="name@example.com" />
+            </div>
+            <div class="form-group">
+              <label for="level" data-en="Current Level" data-hi="वर्तमान स्तर">Current Level</label>
+              <select id="level">
+                <option value="Beginner" data-en="Complete Beginner" data-hi="बिल्कुल शुरुआती">Complete Beginner</option>
+                <option value="Intermediate" data-en="Knows Rules / Intermediate" data-hi="नियम पता हैं / इंटरमीडिएट">Knows Rules / Intermediate</option>
+                <option value="Workshop" data-en="School / Group Workshop" data-hi="स्कूल / ग्रुप वर्कशॉप">School / Group Workshop</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="message" data-en="Preferred Language / Message" data-hi="पसंदीदा भाषा / संदेश">Preferred Language / Message</label>
+              <textarea id="message" rows="3" placeholder="English / Hindi / Both"></textarea>
+            </div>
+            <button type="submit" class="btn btn-gold" style="width:100%;" data-en="Open Email & Book Demo" data-hi="ईमेल खोलें और डेमो बुक करें">Open Email &amp; Book Demo</button>
+            <div class="form-success" id="formSuccess"></div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-brand">
+      <svg width="32" height="36" viewBox="0 0 64 70" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M32 3L58 13V34C58 50 46 61 32 67C18 61 6 50 6 34V13L32 3Z" fill="#0f1d36" stroke="#e6c65c" stroke-width="3.5"/>
+        <path d="M22 18L26 23L32 16L38 23L42 18L40 27H24L22 18Z" fill="#e6c65c"/>
+        <path d="M22 50H42V54H22V50ZM24 46L26 39C24 38 22 36 22 33C22 29 26 27 31 27C35 27 39 29 40 33C41 36 39 40 36 42L40 46H24Z" fill="#e6c65c"/>
+      </svg>
+      <span class="brand-name">MRChess Academy</span>
+    </div>
+    <p>
+      <span data-en="Contact:" data-hi="संपर्क:">Contact:</span>
+      <a href="mailto:mrchessacademy@gmail.com">mrchessacademy@gmail.com</a>
+    </p>
+    <p style="font-size: 0.82rem; margin-top: 0.6rem; color: #94a3b8;">
+      © 2026 MRChess Academy. <span data-en="All rights reserved." data-hi="सर्वाधिकार सुरक्षित।">All rights reserved.</span>
+    </p>
+  </footer>
+
+  <script>
+    let currentLang = 'en';
+
+    function setLang(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+      document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+      document.getElementById('btn-hi').classList.toggle('active', lang === 'hi');
+
+      document.querySelectorAll('[data-en]').forEach(el => {
+        el.innerHTML = el.getAttribute(`data-${lang}`);
+      });
+
+      updatePuzzleStatusText();
+    }
+
+    const initialPieces = {
+      'g8': '♚', 'f7': '♟', 'g7': '♟', 'h7': '♟',
+      'd1': '♕', 'g1': '♔'
+    };
+
+    let boardState = { ...initialPieces };
+    let selectedSq = null;
+    let solved = false;
+
+    const files = ['a','b','c','d','e','f','g','h'];
+    const ranks = [8,7,6,5,4,3,2,1];
+
+    function renderBoard() {
+      const boardEl = document.getElementById('chessboard');
+      boardEl.innerHTML = '';
+
+      ranks.forEach((r, ri) => {
+        files.forEach((f, fi) => {
+          const sq = f + r;
+          const div = document.createElement('div');
+          div.className = 'square ' + ((ri + fi) % 2 === 0 ? 'light' : 'dark');
+          if (selectedSq === sq) div.classList.add('selected');
+          if (solved && sq === 'd8') div.classList.add('highlight');
+          div.textContent = boardState[sq] || '';
+          div.onclick = () => onSquareClick(sq);
+          boardEl.appendChild(div);
+        });
+      });
+    }
+
+    function onSquareClick(sq) {
+      if (solved) return;
+      const status = document.getElementById('puzzleStatus');
+
+      if (!selectedSq) {
+        if (sq === 'd1' && boardState[sq] === '♕') {
+          selectedSq = sq;
+          status.className = 'puzzle-status';
+          updatePuzzleStatusText();
+          renderBoard();
+        } else {
+          status.className = 'puzzle-status err';
+          status.textContent = currentLang === 'en'
+            ? 'Please select the White Queen (♕) on d1 first.'
+            : 'कृपया पहले d1 पर रखी सफ़ेद वज़ीर (♕) चुनें।';
+        }
+        return;
+      }
+
+      if (sq === 'd8') {
+        delete boardState['d1'];
+        boardState['d8'] = '♕';
+        selectedSq = null;
+        solved = true;
+        status.className = 'puzzle-status ok';
+        updatePuzzleStatusText();
+        renderBoard();
+      } else {
+        selectedSq = null;
+        status.className = 'puzzle-status err';
+        status.textContent = currentLang === 'en'
+          ? 'Not checkmate — try again! Select the White Queen (♕).'
+          : 'यह चेकमेट नहीं है — फिर कोशिश करें! सफ़ेद वज़ीर (♕) चुनें।';
+        renderBoard();
+      }
+    }
+
+    function resetPuzzle() {
+      boardState = { ...initialPieces };
+      selectedSq = null;
+      solved = false;
+      document.getElementById('puzzleStatus').className = 'puzzle-status';
+      updatePuzzleStatusText();
+      renderBoard();
+    }
+
+    function updatePuzzleStatusText() {
+      const status = document.getElementById('puzzleStatus');
+      if (solved) {
+        status.textContent = currentLang === 'en'
+          ? 'Checkmate! Qd8# wins the game.'
+          : 'चेकमेट! Qd8# के साथ आपने जीत हासिल की।';
+      } else if (selectedSq === 'd1') {
+        status.textContent = currentLang === 'en'
+          ? 'Great! Now click the checkmate square on the 8th rank.'
+          : 'बढ़िया! अब 8वीं रैंक पर चेकमेट वाले खाने पर क्लिक करें।';
+      } else {
+        status.textContent = currentLang === 'en'
+          ? 'Select the White Queen (♕) to begin.'
+          : 'शुरू करने के लिए सफ़ेद वज़ीर (♕) चुनें।';
+      }
+    }
+
+    function handleBooking(e) {
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const level = document.getElementById('level').value;
+      const msg = document.getElementById('message').value.trim();
+
+      const subject = encodeURIComponent(`Free Chess Demo Request - ${name}`);
+      const body = encodeURIComponent(
+        `Name: ${name}\nEmail: ${email}\nLevel: ${level}\nMessage: ${msg || 'N/A'}`
+      );
+      window.location.href = `mailto:mrchessacademy@gmail.com?subject=${subject}&body=${body}`;
+
+      const box = document.getElementById('formSuccess');
+      box.style.display = 'block';
+      box.innerHTML = currentLang === 'en'
+        ? `Email draft prepared for <strong>mrchessacademy@gmail.com</strong>. If your mail app didn't open, <a href="mailto:mrchessacademy@gmail.com?subject=${subject}&body=${body}">click here to send</a>.`
+        : `<strong>mrchessacademy@gmail.com</strong> के लिए ईमेल ड्राफ्ट तैयार है। यदि मेल ऐप न खुले तो <a href="mailto:mrchessacademy@gmail.com?subject=${subject}&body=${body}">यहाँ क्लिक करके भेजें</a>।`;
+    }
+
+    renderBoard();
+  </script>
+</body>
+</html>
